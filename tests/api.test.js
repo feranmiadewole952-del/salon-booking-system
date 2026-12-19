@@ -10,13 +10,11 @@ describe('Salon Booking API', () => {
     expect(response.body.message).toBe('Salon Booking API is running');
   });
 
-  test('GET /services should return a list of services', async () => {
-    const response = await request(app).get('/services');
+test('GET /services should require authentication', async () => {
+  const response = await request(app).get('/services');
 
-    expect(response.statusCode).toBe(200);
-    expect(Array.isArray(response.body.services)).toBe(true);
-  });
-
+  expect(response.statusCode).toBe(401);
+});
   test('Unknown routes should return 404', async () => {
     const response = await request(app).get('/unknown-route');
 

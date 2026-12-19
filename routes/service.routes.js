@@ -6,8 +6,7 @@ const serviceController = require('../controllers/service.controller');
 const authenticate = require('../middleware/auth.middleware');
 const authorize = require('../middleware/role.middleware');
 
-router.get('/', serviceController.getServices);
-
+router.get('/', authenticate, serviceController.getServices);
 router.post(
   '/',
   authenticate,
