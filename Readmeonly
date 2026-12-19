@@ -1,0 +1,120 @@
+# Salon Booking System API
+
+## About
+
+This is my backend capstone project. It is a salon booking system where customers can book appointments with service providers.
+
+I built the API using Node.js and Express, with PostgreSQL as the database. The aim is to make booking easier and help the salon keep track of its appointments.
+
+The system has three user roles: admin, provider and customer.
+
+## Technologies
+
+- Node.js
+- Express.js
+- PostgreSQL
+- Sequelize
+- JavaScript
+- JWT
+- bcryptjs
+- Zod
+- Jest
+- Supertest
+
+## Features
+
+- Customer registration and login
+- User authentication with JWT
+- Different access permissions for admin, providers and customers
+- Viewing and managing salon services
+- Setting provider availability
+- Checking available appointment slots
+- Booking appointments
+- Viewing bookings
+- Updating booking status
+- Cancelling bookings
+
+## Database
+
+I used PostgreSQL and Sequelize for the database.
+
+The project has four main models:
+
+- User
+- Service
+- Availability
+- Booking
+
+I used Sequelize migrations to create the database tables.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Go into the project folder:
+
+```bash
+cd salon-booking-system
+```
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+## Environment Setup
+
+Create a `.env` file in the main project folder and add your own database details.
+
+```env
+PORT=5000
+NODE_ENV=development
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=booking
+DB_USER=postgres
+DB_PASSWORD=your_password
+JWT_SECRET=your_secret
+JWT_EXPIRES_IN=1d
+```
+
+## Database Setup
+
+Run the migration command:
+
+```bash
+npx sequelize-cli db:migrate --config config/config.js
+```
+
+## Running the Project
+
+To start the development server:
+
+```bash
+npm run dev
+```
+
+The API runs on port 5000.
+
+## Running Tests
+
+Run:
+
+```bash
+npm test
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /auth/register | Register a customer |
+| POST | /auth/login | Log in |
+| GET | /services | View services |
+| POST | /services | Create a service |
+| PATCH | /services/:id |
