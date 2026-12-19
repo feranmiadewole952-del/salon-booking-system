@@ -4,6 +4,9 @@ require('dotenv').config();
 const express = require('express');
 const app = express();
 
+
+const path = require('path');
+
 app.use(express.json());
 app.get('/', (req, res) => {
   res.status(200).json({
@@ -29,6 +32,12 @@ app.get('/health', (req, res) => {
   res.status(200).json({
     message: 'Salon Booking API is running'
   });
+});
+
+app.get('/postman-collection', (req, res) => {
+  res.download(
+    path.join(__dirname, 'Salon_Booking_System.postman_collection.json')
+  );
 });
 
 app.use((req, res) => {
