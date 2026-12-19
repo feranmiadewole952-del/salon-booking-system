@@ -8,19 +8,27 @@ const app = express();
 const path = require('path');
 
 app.use(express.json());
-app.get('/', (req, res) => {
-  res.status(200).json({
-    message: 'Welcome to Salon Booking System API',
-    status: 'running',
-    endpoints: {
-      health: '/health',
-      services: '/services',
-      login: '/auth/login',
-      register: '/auth/register',
-      bookings: '/bookings'
-    }
-  });
+
+app.get('/', async (req, res) => {
+  try {
+    await require('./config/db').authenticate();
+
+    res.status(200).json({
+      success: true,
+      message: 'Salon Booking System API is running successfully!',
+      status: 'Operational',
+      database: 'Connected',
+      version: '1.0.0'
+    });
+  } catch (error) {
+    res.status(503).json({
+      success: false,
+      message: 'API is running, but database connection failed.',
+      status: 'Degraded'
+    });
+  }
 });
+
 app.use('/auth', require('./routes/auth.routes'));
 app.use('/services', require('./routes/service.routes'));
 app.use('/providers', require('./routes/availability.routes'));
