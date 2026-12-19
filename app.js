@@ -5,7 +5,19 @@ const express = require('express');
 const app = express();
 
 app.use(express.json());
-
+app.get('/', (req, res) => {
+  res.status(200).json({
+    message: 'Welcome to Salon Booking System API',
+    status: 'running',
+    endpoints: {
+      health: '/health',
+      services: '/services',
+      login: '/auth/login',
+      register: '/auth/register',
+      bookings: '/bookings'
+    }
+  });
+});
 app.use('/auth', require('./routes/auth.routes'));
 app.use('/services', require('./routes/service.routes'));
 app.use('/providers', require('./routes/availability.routes'));
