@@ -1,9 +1,3 @@
-- Live API: https://salon-booking-system-rg30.onrender.com
-- Health Check: https://salon-booking-system-rg30.onrender.com/health
-- Services: https://salon-booking-system-rg30.onrender.com/services
-
-
-# Salon Booking System API
 # Salon Booking System API
 
 A REST API for managing salon appointments, services, providers and customers.
@@ -18,13 +12,27 @@ A REST API for managing salon appointments, services, providers and customers.
 - Jest and Supertest
 
 ## Live API
-Paste your Render URL here.
+https://salon-booking-system-rg30.onrender.com
 
 ## GitHub Repository
 https://github.com/feranmiadewole952-del/salon-booking-system
 
 ## Postman Collection
 The Postman collection is included in this repository as `Salon_Booking_System.postman_collection.json`.
+
+## Environment Variables
+Create a `.env` file in the project root and provide the following:
+
+- PORT
+- DB_HOST
+- DB_PORT
+- DB_NAME
+- DB_USER
+- DB_PASSWORD
+- JWT_SECRET
+- JWT_EXPIRES_IN
+
+Do not upload your `.env` file or database credentials to GitHub.
 
 ## Running Locally
 1. Clone the repository.
@@ -34,10 +42,33 @@ The Postman collection is included in this repository as `Salon_Booking_System.p
 5. Run `npx sequelize-cli db:migrate`.
 6. Run `npm run dev`.
 
+## Timezone
+All timestamps are stored in UTC. The assumed local timezone for the salon booking system is Africa/Lagos (WAT, UTC+1).
+
+## API Endpoints
+
+### Authentication
+- POST `/auth/register`
+- POST `/auth/login`
+
+### Services
+- GET `/services`
+- POST `/services`
+- PATCH `/services/:id`
+- DELETE `/services/:id`
+
+### Availability
+- PUT `/providers/:id/availability`
+- GET `/providers/:id/slots?date=YYYY-MM-DD`
+
+### Bookings
+- POST `/bookings`
+- GET `/bookings`
+- GET `/bookings/:id`
+- PATCH `/bookings/:id/status`
+- DELETE `/bookings/:id`
+
 ## Health Check
-`GET /health`
+GET `/health`
 
-## Services
-`GET /services`
-
-The API uses JWT authentication and role-based access for protected routes.
+The API uses JWT authentication and role-based authorization for protected routes.
