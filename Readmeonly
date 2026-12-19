@@ -1,120 +1,43 @@
+- Live API: https://salon-booking-system-rg30.onrender.com
+- Health Check: https://salon-booking-system-rg30.onrender.com/health
+- Services: https://salon-booking-system-rg30.onrender.com/services
+
+
+# Salon Booking System API
 # Salon Booking System API
 
-## About
+A REST API for managing salon appointments, services, providers and customers.
 
-This is my backend capstone project. It is a salon booking system where customers can book appointments with service providers.
-
-I built the API using Node.js and Express, with PostgreSQL as the database. The aim is to make booking easier and help the salon keep track of its appointments.
-
-The system has three user roles: admin, provider and customer.
-
-## Technologies
-
+## Technologies Used
 - Node.js
 - Express.js
 - PostgreSQL
-- Sequelize
-- JavaScript
-- JWT
-- bcryptjs
-- Zod
-- Jest
-- Supertest
+- Sequelize ORM
+- JWT Authentication
+- Zod Validation
+- Jest and Supertest
 
-## Features
+## Live API
+Paste your Render URL here.
 
-- Customer registration and login
-- User authentication with JWT
-- Different access permissions for admin, providers and customers
-- Viewing and managing salon services
-- Setting provider availability
-- Checking available appointment slots
-- Booking appointments
-- Viewing bookings
-- Updating booking status
-- Cancelling bookings
+## GitHub Repository
+https://github.com/feranmiadewole952-del/salon-booking-system
 
-## Database
+## Postman Collection
+The Postman collection is included in this repository as `Salon_Booking_System.postman_collection.json`.
 
-I used PostgreSQL and Sequelize for the database.
+## Running Locally
+1. Clone the repository.
+2. Run `npm install`.
+3. Create a `.env` file using `.env.example`.
+4. Create the PostgreSQL database.
+5. Run `npx sequelize-cli db:migrate`.
+6. Run `npm run dev`.
 
-The project has four main models:
+## Health Check
+`GET /health`
 
-- User
-- Service
-- Availability
-- Booking
+## Services
+`GET /services`
 
-I used Sequelize migrations to create the database tables.
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Go into the project folder:
-
-```bash
-cd salon-booking-system
-```
-
-Install the dependencies:
-
-```bash
-npm install
-```
-
-## Environment Setup
-
-Create a `.env` file in the main project folder and add your own database details.
-
-```env
-PORT=5000
-NODE_ENV=development
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=booking
-DB_USER=postgres
-DB_PASSWORD=your_password
-JWT_SECRET=your_secret
-JWT_EXPIRES_IN=1d
-```
-
-## Database Setup
-
-Run the migration command:
-
-```bash
-npx sequelize-cli db:migrate --config config/config.js
-```
-
-## Running the Project
-
-To start the development server:
-
-```bash
-npm run dev
-```
-
-The API runs on port 5000.
-
-## Running Tests
-
-Run:
-
-```bash
-npm test
-```
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | /auth/register | Register a customer |
-| POST | /auth/login | Log in |
-| GET | /services | View services |
-| POST | /services | Create a service |
-| PATCH | /services/:id |
+The API uses JWT authentication and role-based access for protected routes.
