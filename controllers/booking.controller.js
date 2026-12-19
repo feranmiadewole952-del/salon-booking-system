@@ -235,6 +235,11 @@ const updateBookingStatus = async (req, res, next) => {
     };
 
     const newStatus = bodyValidation.data.status;
+    if (req.user.role === 'provider' && !['confirmed', 'cancelled'].includes(newStatus)) {
+  return res.status(403).json({
+    message: 'Providers can only confirm or decline bookings'
+  });
+}
 
     if (!transitions[booking.status].includes(newStatus)) {
       return res.status(400).json({
