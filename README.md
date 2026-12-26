@@ -17,6 +17,21 @@ This project allows customers to book salon appointments, providers to manage th
 - Jest
 - Supertest
 
+## Booking Business Rules Implemented
+
+The system enforces the following booking rules:
+
+1. **No Double Booking:** A provider cannot have overlapping bookings.
+2. **Provider Availability:** Bookings must fall within the provider's available working hours.
+3. **No Past Bookings:** Customers cannot book appointments in the past.
+4. **Automatic End Time:** The server calculates the booking end time using the service duration. Customers cannot set it themselves.
+5. **Cancellation Policy:** Customers can only cancel their own bookings at least two hours before the appointment.
+6. **Provider Authorization:** Providers can only confirm or decline bookings assigned to them.
+7. **Booking Status Transitions:** Only valid status changes are allowed. Invalid transitions are rejected.
+8. **Available Time Slots:** The slots endpoint returns available times and excludes already-booked periods.
+
+**Concurrency Control:** Booking creation uses a database transaction and provider row locking to prevent two customers from successfully booking the same time simultaneously.
+
 ## Live Deployment
 
 https://salon-booking-system-rg30.onrender.com

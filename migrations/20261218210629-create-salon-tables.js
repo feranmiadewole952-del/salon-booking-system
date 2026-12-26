@@ -120,7 +120,7 @@ module.exports = {
         }
       }, { transaction });
 
-      // 4. BOOKINGS TABLE
+      
       await queryInterface.createTable('Bookings', {
         id: {
           type: Sequelize.INTEGER,

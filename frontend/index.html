@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Studio | Salon Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2 class="logo">Glow<span>.</span></h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Book Appointment</a>
+        <a href="#my-bookings">My Bookings</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <button id="login-btn" onclick="showAuth('login')">Login</button>
+        <button id="register-btn" onclick="showAuth('register')">Register</button>
+        <button id="logout-btn" class="hidden" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="small-heading">WELCOME TO GLOW STUDIO</p>
+        <h1>Your Beauty,<br><span>Your Time.</span></h1>
+        <p>
+            Book your favourite salon services with ease.
+            Choose your service, select your stylist and
+            reserve your appointment.
+        </p>
+        <a href="#booking" class="main-button">Book an Appointment</a>
+    </div>
+
+    <div class="hero-design">
+        <div class="circle">
+            <span>✿</span>
+        </div>
+        <div class="design-text">
+            <h2>Feel Good.<br>Look Good.</h2>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="services">
+    <div class="section-heading">
+        <p class="small-heading">OUR SERVICES</p>
+        <h2>Explore Our Services</h2>
+        <p>Choose a service for your next appointment.</p>
+    </div>
+
+    <div id="services-list" class="services-grid">
+        <p>Please log in to view available services.</p>
+    </div>
+
+    <button class="outline-button" onclick="loadServices()">
+        Refresh Services
+    </button>
+</section>
+
+<section class="booking-section" id="booking">
+    <div class="booking-info">
+        <p class="small-heading">MAKE AN APPOINTMENT</p>
+        <h2>Book Your Next<br><span>Salon Visit.</span></h2>
+        <p>
+            Your next beauty appointment is only a few
+            steps away. Select your preferred service,
+            provider and available time.
+        </p>
+    </div>
+
+    <form id="booking-form">
+        <label for="service">Select Service</label>
+        <select id="service" required>
+            <option value="">Choose a service</option>
+        </select>
+
+        <label for="provider">Provider ID</label>
+        <input type="number" id="provider" min="1"
+               placeholder="Enter provider ID" required>
+
+        <label for="date">Appointment Date</label>
+        <input type="date" id="date" required>
+
+        <button type="button" class="main-button full"
+                onclick="findSlots()">
+            Find Available Slots
+        </button>
+
+        <label for="slot">Available Time</label>
+        <select id="slot" required disabled>
+            <option value="">Find slots first</option>
+        </select>
+
+        <button type="submit" class="book-button">
+            Confirm Booking
+        </button>
+
+        <p id="booking-message" class="message"></p>
+    </form>
+</section>
+
+<section class="section" id="my-bookings">
+    <div class="section-heading">
+        <p class="small-heading">YOUR APPOINTMENTS</p>
+        <h2>My Bookings</h2>
+        <p>Keep track of your salon appointments.</p>
+    </div>
+
+    <div id="bookings-list">
+        <p>Please log in to view your bookings.</p>
+    </div>
+
+    <button class="outline-button" onclick="loadBookings()">
+        Refresh Bookings
+    </button>
+</section>
+
+<footer>
+    <h2 class="logo">Glow<span>.</span></h2>
+    <p>Your beauty, your time.</p>
+    <p>Salon Booking System</p>
+</footer>
+
+<!-- AUTHENTICATION MODAL -->
+
+<div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-button" onclick="closeAuth()">×</button>
+
+        <p class="small-heading">GLOW STUDIO</p>
+        <h2 id="auth-title">Login</h2>
+
+        <form id="auth-form">
+
+            <div id="name-container" class="hidden">
+                <label>Full Name</label>
+                <input type="text" id="auth-name"
+                       placeholder="Enter your name">
+            </div>
+
+            <label>Email Address</label>
+            <input type="email" id="auth-email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="auth-password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="main-button full"
+                    id="auth-submit">
+                Login
+            </button>
+
+            <p id="auth-message" class="message"></p>
+        </form>
+
+        <p id="switch-auth">
+            Don't have an account?
+            <button onclick="showAuth('register')">
+                Register
+            </button>
+        </p>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
