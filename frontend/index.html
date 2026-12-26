@@ -1,174 +1,361 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glow Studio | Salon Booking</title>
+    <meta name="description" content="Salon Studio - Professional hair services, treatments and styling.">
+    <title>Salon Studio | Professional Hair Care</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<header>
-    <h2 class="logo">Glow<span>.</span></h2>
+    <!-- NAVIGATION -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#" class="logo">Salon<span>Studio.</span></a>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#booking">Book Appointment</a>
-        <a href="#my-bookings">My Bookings</a>
-    </nav>
-
-    <div class="nav-buttons">
-        <button id="login-btn" onclick="showAuth('login')">Login</button>
-        <button id="register-btn" onclick="showAuth('register')">Register</button>
-        <button id="logout-btn" class="hidden" onclick="logout()">Logout</button>
-    </div>
-</header>
-
-<section class="hero" id="home">
-    <div class="hero-content">
-        <p class="small-heading">WELCOME TO GLOW STUDIO</p>
-        <h1>Your Beauty,<br><span>Your Time.</span></h1>
-        <p>
-            Book your favourite salon services with ease.
-            Choose your service, select your stylist and
-            reserve your appointment.
-        </p>
-        <a href="#booking" class="main-button">Book an Appointment</a>
-    </div>
-
-    <div class="hero-design">
-        <div class="circle">
-            <span>✿</span>
-        </div>
-        <div class="design-text">
-            <h2>Feel Good.<br>Look Good.</h2>
-        </div>
-    </div>
-</section>
-
-<section class="section" id="services">
-    <div class="section-heading">
-        <p class="small-heading">OUR SERVICES</p>
-        <h2>Explore Our Services</h2>
-        <p>Choose a service for your next appointment.</p>
-    </div>
-
-    <div id="services-list" class="services-grid">
-        <p>Please log in to view available services.</p>
-    </div>
-
-    <button class="outline-button" onclick="loadServices()">
-        Refresh Services
-    </button>
-</section>
-
-<section class="booking-section" id="booking">
-    <div class="booking-info">
-        <p class="small-heading">MAKE AN APPOINTMENT</p>
-        <h2>Book Your Next<br><span>Salon Visit.</span></h2>
-        <p>
-            Your next beauty appointment is only a few
-            steps away. Select your preferred service,
-            provider and available time.
-        </p>
-    </div>
-
-    <form id="booking-form">
-        <label for="service">Select Service</label>
-        <select id="service" required>
-            <option value="">Choose a service</option>
-        </select>
-
-        <label for="provider">Provider ID</label>
-        <input type="number" id="provider" min="1"
-               placeholder="Enter provider ID" required>
-
-        <label for="date">Appointment Date</label>
-        <input type="date" id="date" required>
-
-        <button type="button" class="main-button full"
-                onclick="findSlots()">
-            Find Available Slots
-        </button>
-
-        <label for="slot">Available Time</label>
-        <select id="slot" required disabled>
-            <option value="">Find slots first</option>
-        </select>
-
-        <button type="submit" class="book-button">
-            Confirm Booking
-        </button>
-
-        <p id="booking-message" class="message"></p>
-    </form>
-</section>
-
-<section class="section" id="my-bookings">
-    <div class="section-heading">
-        <p class="small-heading">YOUR APPOINTMENTS</p>
-        <h2>My Bookings</h2>
-        <p>Keep track of your salon appointments.</p>
-    </div>
-
-    <div id="bookings-list">
-        <p>Please log in to view your bookings.</p>
-    </div>
-
-    <button class="outline-button" onclick="loadBookings()">
-        Refresh Bookings
-    </button>
-</section>
-
-<footer>
-    <h2 class="logo">Glow<span>.</span></h2>
-    <p>Your beauty, your time.</p>
-    <p>Salon Booking System</p>
-</footer>
-
-<!-- AUTHENTICATION MODAL -->
-
-<div id="auth-modal" class="modal hidden">
-    <div class="modal-content">
-        <button class="close-button" onclick="closeAuth()">×</button>
-
-        <p class="small-heading">GLOW STUDIO</p>
-        <h2 id="auth-title">Login</h2>
-
-        <form id="auth-form">
-
-            <div id="name-container" class="hidden">
-                <label>Full Name</label>
-                <input type="text" id="auth-name"
-                       placeholder="Enter your name">
+            <div class="nav-links" id="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#team">Our Team</a>
+                <a href="#about">About</a>
+                <a href="#booking">Contact</a>
             </div>
 
-            <label>Email Address</label>
-            <input type="email" id="auth-email"
-                   placeholder="Enter your email" required>
+            <div class="nav-actions" id="navigation-actions">
+                <button class="btn btn-outline" onclick="showAuth('login')">
+                    Login
+                </button>
+                <button class="btn btn-dark" onclick="showAuth('register')">
+                    Get Started
+                </button>
+            </div>
 
-            <label>Password</label>
-            <input type="password" id="auth-password"
-                   placeholder="Enter your password" required>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </nav>
+    </header>
 
-            <button type="submit" class="main-button full"
-                    id="auth-submit">
-                Login
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero container" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">WELCOME TO SALON STUDIO</span>
+
+                <h1>
+                    Expert Hair<br>
+                    Treatments &<br>
+                    <span>Styling.</span>
+                </h1>
+
+                <p>
+                    Experience professional hair care in a serene,
+                    welcoming environment. Our salon makes it easy
+                    to find your service, choose your provider and
+                    book your next appointment.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-dark" onclick="showAuth('login')">
+                        Book Appointment
+                    </button>
+
+                    <a href="#services" class="text-link">
+                        View Services <span>→</span>
+                    </a>
+                </div>
+
+                <div class="hero-details">
+                    <div>
+                        <strong>Easy</strong>
+                        <span>Online Booking</span>
+                    </div>
+                    <div>
+                        <strong>Flexible</strong>
+                        <span>Appointments</span>
+                    </div>
+                    <div>
+                        <strong>Professional</strong>
+                        <span>Hair Care</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
+                    alt="Professional salon hair treatment"
+                >
+                <div class="image-caption">
+                    <span>YOUR BEAUTY, OUR PRIORITY</span>
+                    <strong>A better salon experience.</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="services-section section" id="services">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">OUR SERVICES</span>
+                        <h2>What We Offer</h2>
+                        <p>
+                            Explore our available salon services and
+                            find the right treatment for you.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Existing app.js loads services here -->
+                <div id="services-list" class="services-grid">
+                    <p class="loading-message">Loading available services...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEAM SECTION -->
+        <section class="team-section section" id="team">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">OUR TEAM</span>
+                        <h2>Meet Our Providers</h2>
+                        <p>
+                            Find a provider offering the service you need.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="providers-list" class="providers-grid">
+                    <p class="loading-message">
+                        Provider information is available through our services.
+                        Select a service to see its provider.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section section" id="about">
+            <div class="container about-grid">
+                <div class="about-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=85"
+                        alt="Modern professional hair salon"
+                    >
+                </div>
+
+                <div class="about-content">
+                    <span class="eyebrow">ABOUT SALON STUDIO</span>
+                    <h2>A Salon Experience Designed Around You.</h2>
+
+                    <p>
+                        We believe that booking a salon appointment
+                        should be simple and convenient.
+                    </p>
+
+                    <p>
+                        Salon Studio brings services, providers and
+                        appointment scheduling together in one place.
+                        Explore available services and book a time
+                        that works for you.
+                    </p>
+
+                    <a href="#booking" class="btn btn-dark">
+                        Book an Appointment
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING SECTION -->
+        <section class="booking-section section" id="booking">
+            <div class="container">
+                <div class="booking-intro">
+                    <span class="eyebrow">MAKE AN APPOINTMENT</span>
+                    <h2>Book Your Next Visit</h2>
+                    <p>
+                        Choose your service, select a date and
+                        check the available appointment times.
+                    </p>
+                </div>
+
+                <div class="booking-card">
+                    <form id="booking-form">
+
+                        <div class="form-group">
+                            <label for="service">Select Service</label>
+                            <select id="service" required>
+                                <option value="">Choose a service</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="provider">Provider</label>
+                            <input
+                                type="text"
+                                id="provider"
+                                placeholder="Provider will appear here"
+                                readonly
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Appointment Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline full-width"
+                            onclick="findSlots()"
+                        >
+                            Find Available Slots
+                        </button>
+
+                        <div class="form-group">
+                            <label for="slot">Available Time Slots</label>
+                            <select id="slot" required>
+                                <option value="">Choose an available slot</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark full-width">
+                            Confirm Booking
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOMER BOOKINGS -->
+        <section class="appointments-section section" id="appointments">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR APPOINTMENTS</span>
+                        <h2>My Bookings</h2>
+                        <p>View your appointments and their current status.</p>
+                    </div>
+
+                    <button class="btn btn-outline" onclick="loadBookings()">
+                        Refresh Bookings
+                    </button>
+                </div>
+
+                <div id="bookings-list" class="bookings-list">
+                    <p class="loading-message">
+                        Log in to view your bookings.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <a href="#" class="logo footer-logo">
+                    Salon<span>Studio.</span>
+                </a>
+                <p>
+                    Professional hair services and convenient
+                    appointment booking.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#team">Our Team</a>
+                <a href="#booking">Book Appointment</a>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2026 Salon Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AUTHENTICATION MODAL -->
+    <div class="modal hidden" id="auth-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAuth()" aria-label="Close">
+                &times;
             </button>
 
-            <p id="auth-message" class="message"></p>
-        </form>
+            <span class="eyebrow">WELCOME TO SALON STUDIO</span>
+            <h2 id="auth-title">Login</h2>
 
-        <p id="switch-auth">
-            Don't have an account?
-            <button onclick="showAuth('register')">
-                Register
-            </button>
-        </p>
+            <p class="modal-description">
+                Access your account to manage your appointments.
+            </p>
+
+            <form id="auth-form">
+                <div id="name-container" class="form-group hidden">
+                    <label for="auth-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="auth-name"
+                        placeholder="Enter your full name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="auth-email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input
+                        type="password"
+                        id="auth-password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-dark full-width"
+                    id="auth-submit"
+                >
+                    Login
+                </button>
+
+                <p id="auth-message" class="auth-message"></p>
+            </form>
+
+            <p class="switch-auth-text">
+                Don't have an account?
+                <button
+                    type="button"
+                    class="text-button"
+                    id="switch-auth"
+                    onclick="showAuth('register')"
+                >
+                    Register
+                </button>
+            </p>
+        </div>
     </div>
-</div>
 
-<script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
